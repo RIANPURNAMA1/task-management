@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    @apply bg-slate-50 text-slate-800;
+  }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded-lg transition-all duration-200 flex items-center gap-2 text-sm;
+  }
+  .btn-secondary {
+    @apply bg-white hover:bg-slate-50 text-slate-700 font-medium px-4 py-2 rounded-lg border border-slate-200 transition-all duration-200 flex items-center gap-2 text-sm;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-slate-200 shadow-sm;
+  }
+  .input-field {
+    @apply w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm transition-all;
+  }
+  .badge-priority-low    { @apply bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded-full font-medium; }
+  .badge-priority-medium { @apply bg-amber-100 text-amber-700 text-xs px-2 py-0.5 rounded-full font-medium; }
+  .badge-priority-high   { @apply bg-orange-100 text-orange-700 text-xs px-2 py-0.5 rounded-full font-medium; }
+  .badge-priority-urgent { @apply bg-red-100 text-red-700 text-xs px-2 py-0.5 rounded-full font-medium; }
+}
+
+/* Drag & Drop ghost */
+.dragging-card { opacity: 0.5; transform: rotate(2deg); }
+.drag-over-col { @apply ring-2 ring-indigo-400 ring-offset-2; }
+
+/* Smooth board scroll */
+.board-scroll { scroll-snap-type: x mandatory; }
+.board-col { scroll-snap-align: start; }
+
+/* Task card hover */
+.task-card { transition: box-shadow 0.15s ease, transform 0.1s ease; }
+.task-card:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+
+/* Sidebar animation */
+.sidebar-link { @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all duration-150 text-sm font-medium; }
+.sidebar-link.active { @apply bg-indigo-600 text-white hover:bg-indigo-700 hover:text-white; }

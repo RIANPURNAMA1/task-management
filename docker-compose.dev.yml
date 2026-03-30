@@ -1,0 +1,46 @@
+version: "3.9"
+
+# ─── Development override ────────────────────────────────────────
+# Jalankan dengan: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+#
+# Fitur dev mode:
+#  - Backend: nodemon (hot reload) + source mount
+#  - Frontend: Vite dev server (HMR) + source mount
+#  - MySQL port tetap expose
+# ────────────────────────────────────────────────────────────────
+
+services:
+
+  mysql:
+    ports:
+      - "3306:3306"
+
+  backend:
+    build:
+      context: ./backend
+      target: deps           # stop at deps stage (lebih cepat rebuild)
+    command: ["node_modules/.bin/nodemon", "src/index.js"]
+    volumes:
+      - ./backend/src:/app/src:ro   # mount source → hot reload
+    environment:
+      NODE_ENV: development
+    ports:
+      - "5000:5000"          # expose langsung untuk debugging
+    # Override healthcheck menjadi lebih longgar saat dev
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5000/health"]
+      interval: 10s
+      retries: 10
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./frontend/src:/app/src      # mount source → HMR
+      - ./frontend/index.html:/app/index.html
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:5000
